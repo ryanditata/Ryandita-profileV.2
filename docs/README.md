@@ -1,73 +1,100 @@
-# 📚 Dokumentasi Ryandita-profileV.2
+# 📚 Pusat Dokumentasi Proyek
 
-Selamat datang di repositori dokumentasi untuk proyek **Ryandita-profileV.2**. Proyek ini merupakan website portfolio pribadi modern dengan arsitektur **Headless CMS**, memisahkan sisi tampilan (Frontend) dan pengelolaan konten (Backend/CMS).
+<p align="center">
+  <strong>Panduan Lengkap Arsitektur, Integrasi Konten, dan Pengembangan Ryandita-profileV.2</strong>
+</p>
 
-Proyek ini terbagi menjadi dua bagian utama:
-1. **Frontend**: Dibangun menggunakan **Next.js 16** (React 19) dengan **Tailwind CSS v4** dan **Framer Motion**.
-2. **Sanity Studio**: Sebagai sistem pengelolaan konten (CMS) berbasis schema-driven yang di-host di cloud Sanity.io.
-
----
-
-## 🗺️ Peta Dokumentasi
-
-Untuk detail masing-masing bagian, silakan buka dokumen di bawah ini:
-
-| Bagian | Deskripsi Dokumen | Link Dokumen |
-| :--- | :--- | :--- |
-| **Frontend (Next.js)** | Panduan setup Next.js, struktur komponen, routing, GROQ queries, styling, dan petunjuk deployment. | [Dokumentasi Frontend ➡️](./frontend/README.md) |
-| **Sanity CMS (Studio)** | Penjelasan schema (`project` & `experience`), cara pengelolaan konten, kustomisasi schema, dan deployment studio. | [Dokumentasi Sanity CMS ➡️](./sanity/README.md) |
+<p align="center">
+  <img src="https://img.shields.io/badge/Documentation-v2.0-blue?style=for-the-badge" alt="Docs Version" />
+  <img src="https://img.shields.io/badge/Status-Up_to_Date-brightgreen?style=for-the-badge" alt="Status" />
+</p>
 
 ---
 
-## 🏗️ Alur Arsitektur Proyek
+Selamat datang di pusat dokumentasi resmi **Ryandita-profileV.2**. Repositori ini menerapkan konsep **Headless CMS**, memisahkan sepenuhnya antara antarmuka web interaktif berbasis Next.js dengan sistem manajemen konten berbasis Sanity Studio.
 
-Berikut adalah gambaran sederhana bagaimana Frontend dan CMS saling terhubung:
+Dokumentasi ini disusun untuk memandu Anda memahami arsitektur data, integrasi API, struktur komponen, dan proses rilis ke lingkungan produksi.
+
+---
+
+## 🗺️ Peta Navigasi Dokumentasi
+
+Pilih salah satu panduan di bawah ini untuk melihat dokumentasi teknis yang mendalam:
+
+| Dokumen | Ruang Lingkup Materi | Tautan Akses |
+| :--- | :--- | :---: |
+| **🖥️ Frontend (Next.js)** | Setup Next.js 16, App Router, Tailwind CSS v4, Server Components, GROQ Data Fetching, halaman Portfolio & Certificate, dan deployment Vercel. | [**Buka Panduan Frontend ➡️**](./frontend/README.md) |
+| **🗄️ Sanity CMS (Studio)** | Struktur Studio, definisi 3 schema utama (`project`, `experience`, `certificate`), konfigurasi CORS, dataset cloud, dan deployment Sanity Studio. | [**Buka Panduan Sanity ➡️**](./sanity/README.md) |
+
+---
+
+## 🏗️ Alur Data & Arsitektur Sistem
+
+Berikut adalah gambaran menyeluruh bagaimana data mengalir dari Sanity Studio Cloud hingga ditampilkan di layar pengguna:
 
 ```mermaid
-graph LR
-    subgraph Frontend [Next.js App Router]
-        Client[Client Side Components]
-        Server[Server Side Pages]
-        SanityClient[Sanity Client Client.ts]
+flowchart TD
+    subgraph Admin ["👨‍💻 Pengelola Konten (Admin)"]
+        User["Ryandita / Content Editor"]
     end
 
-    subgraph Backend [Sanity Cloud]
-        SanityStudio[Sanity Studio UI]
-        Dataset[(Sanity Dataset production)]
+    subgraph StudioCloud ["☁️ Sanity Cloud Platform"]
+        Studio["Sanity Studio (Dashboard)"]
+        Dataset[("Sanity Dataset (production)")]
+        CDN["Sanity CDN API & Asset Pipeline"]
     end
 
-    %% Alur data
-    SanityStudio -->|Kelola Konten| Dataset
-    Dataset -->|GROQ Queries| SanityClient
-    SanityClient -->|Data Fetching| Server
-    Server -->|Render HTML| Client
+    subgraph FrontendApp ["🖥️ Next.js 16 (App Router)"]
+        ServerComp["Server Component (RSC)<br/>app/page.tsx, /portfolio, /certificate"]
+        ClientComp["Client Components<br/>PortfolioClient, CertificateClient"]
+        SanityLib["Sanity Client & urlFor Helper<br/>lib/sanity.ts"]
+    end
+
+    subgraph EndUser ["🌐 Pengunjung Web"]
+        Browser["Web Browser (Desktop / Mobile)"]
+    end
+
+    User -->|Input & Publish Data| Studio
+    Studio -->|Simpan Dokumen| Dataset
+    Dataset -->|Replikasi Cepat| CDN
+    ServerComp -->|GROQ Fetch| SanityLib
+    SanityLib -->|Permintaan API| CDN
+    CDN -->|Response JSON & Asset URL| SanityLib
+    SanityLib --> ServerComp
+    ServerComp -->|Props & Hydration| ClientComp
+    ClientComp -->|Tampilan UI Rendered| Browser
 ```
 
 ---
 
-## ⚡ Setup Cepat Proyek Secara Lokal
+## ⚡ Ringkasan Setup Lokal Cepat
 
-Untuk menjalankan seluruh proyek di komputer lokal Anda, ikuti langkah berikut:
+Sebelum memulai, pastikan perangkat Anda telah terpasang **Node.js 20+** atau **Bun 1.0+**.
 
-### Prasyarat
-Pastikan Anda sudah menginstal **Bun** (runtime javascript). Jika belum, instal dari [bun.sh](https://bun.sh/).
+> [!IMPORTANT]
+> Pastikan menjalankan perintah terminal di dalam sub-folder masing-masing (`cd sanity` atau `cd frontend`), bukan di root folder proyek.
 
-### Langkah-langkah
-1. **Clone repositori** dan masuk ke direktori proyek.
-2. **Menjalankan Sanity CMS**:
-   ```bash
-   cd sanity
-   bun install
-   bun dev
-   ```
-   Buka [http://localhost:3333](http://localhost:3333) di browser.
-3. **Menjalankan Next.js Frontend**:
-   Buka terminal baru, lalu jalankan:
-   ```bash
-   cd frontend
-   bun install
-   bun dev
-   ```
-   Buka [http://localhost:3000](http://localhost:3000) di browser.
+### 1. Terminal 1: Sanity Studio CMS
+```bash
+cd sanity
+npm install
+npm run dev
+# Dashboard berjalan di: http://localhost:3333
+```
 
-Untuk informasi selengkapnya tentang masing-masing modul, silakan baca dokumentasi detail di dalam direktori `frontend` dan `sanity`.
+### 2. Terminal 2: Next.js Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+# Website berjalan di: http://localhost:3000
+```
+
+---
+
+## 💡 Standar & Konvensi Proyek
+
+- **Styling**: Utamakan utility-first styling menggunakan Tailwind CSS v4. Gunakan token warna tema (`bg-bg-brand`, `text-text-primary`, `border-border-brand/40`).
+- **Animasi**: Gunakan Framer Motion secara konsisten dengan transisi natural ber-kurva cubic-bezier `[0.16, 1, 0.3, 1]`.
+- **Query GROQ**: Selalu definisikan query GROQ di dalam folder `frontend/lib/queries/` agar terpusat dan mudah diuji.
+- **Tipografi**: Gunakan font PP Mori (`font-mori`) untuk heading dan sub-heading estetis.

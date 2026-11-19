@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🖥️ Ryandita Portfolio - Frontend
 
-## Getting Started
+<p align="center">
+  <strong>Antarmuka Web Portfolio Berbasis Next.js 16 App Router & Tailwind CSS v4</strong>
+</p>
 
-First, run the development server:
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-16.2.6-black?style=for-the-badge&logo=next.js" alt="Next.js" />
+  <img src="https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Tailwind-v4-06B6D4?style=for-the-badge&logo=tailwindcss" alt="Tailwind CSS" />
+</p>
+
+---
+
+Direktori ini berisi kode sumber untuk sisi klien (Frontend) dari website portfolio pribadi Ryandita. Dibangun menggunakan Next.js App Router dengan Server Components untuk performa rendering ultra-cepat, didukung animasi interaktif dari Framer Motion.
+
+---
+
+## ⚡ Quick Start
+
+Pastikan Anda berada di direktori `frontend`:
 
 ```bash
+cd frontend
+
+# Pasang dependensi
+npm install
+# atau: bun install
+
+# Jalankan server pengembangan lokal
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# atau: bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [**http://localhost:3000**](http://localhost:3000) pada browser Anda.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Skrip NPM yang Tersedia
 
-## Learn More
+| Perintah | Deskripsi |
+| :--- | :--- |
+| `npm run dev` | Menjalankan server development Next.js dengan Turbopack |
+| `npm run build` | Melakukan kompilasi dan optimalisasi bundle untuk produksi |
+| `npm run start` | Menjalankan server hasil build produksi |
+| `npm run lint` | Menjalankan pengecekan ESLint untuk menjaga kualitas kode |
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ⚙️ Environment Variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Aplikasi ini membutuhkan file `.env` di dalam folder ini dengan isi:
 
-## Deploy on Vercel
+```env
+NEXT_PUBLIC_SANITY_PROJECT_ID="qxirquti"
+NEXT_PUBLIC_SANITY_DATASET="production"
+NEXT_PUBLIC_SANITY_API_VERSION="2026-09-23"
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📚 Dokumentasi Lebih Lanjut
+
+Untuk rincian struktur komponen, query GROQ, dan arsitektur data fetching, silakan kunjungi:
+👉 [**Dokumentasi Teknis Frontend (docs/frontend/README.md)**](file:///c:/laragon/www/Ryandita-profileV.2/docs/frontend/README.md)
