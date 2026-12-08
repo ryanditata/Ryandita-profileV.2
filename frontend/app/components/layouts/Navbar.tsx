@@ -50,7 +50,7 @@ export default function Navbar() {
       <Container className="flex items-center justify-between">
         {/* Logo */}
         <a
-          href="#"
+          href={isHomepage ? "#" : "/"}
           className="text-card-title font-mori font-bold tracking-tight text-text-primary"
         >
           Ryandita<span className="text-text-secondary">.</span>

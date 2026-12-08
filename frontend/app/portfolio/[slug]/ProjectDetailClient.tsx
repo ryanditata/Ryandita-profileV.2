@@ -91,7 +91,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
           <div className="lg:col-span-5">
             <p className="text-sm md:text-body text-text-secondary leading-relaxed mb-8">
               {project.description ||
-                "A custom digital experience crafted using precise design principles and robust engineering to deliver a responsive, performant interface."}
+                "An end-to-end solution built with clean architecture and smart engineering to deliver scalable, reliable, and high-performance digital products."}
             </p>
 
             {/* Links List */}
@@ -154,7 +154,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                 />
               ) : (
                 <span className="text-text-secondary/70 text-sm font-semibold select-none group-hover:scale-102 transition-transform duration-700">
-                  Concept Frame 1
+                  Project Preview 1
                 </span>
               )}
             </div>
@@ -171,7 +171,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                 />
               ) : (
                 <span className="text-text-secondary/70 text-sm font-semibold select-none group-hover:scale-102 transition-transform duration-700">
-                  Concept Frame 2
+                  Project Preview 2
                 </span>
               )}
             </div>
@@ -193,7 +193,7 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
                 />
               ) : (
                 <span className="text-text-secondary/60 text-sm font-semibold select-none">
-                  Preview Canvas Showcase
+                  Project Showcase
                 </span>
               )}
             </div>
