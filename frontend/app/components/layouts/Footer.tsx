@@ -36,7 +36,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Contact Us
+              Contact Me
             </Button>
           </div>
         </div>

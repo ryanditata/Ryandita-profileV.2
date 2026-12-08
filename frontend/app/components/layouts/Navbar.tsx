@@ -96,7 +96,7 @@ export default function Navbar() {
             as="a"
             className="px-6 py-2.5"
           >
-            Contact Us
+            Contact Me
           </Button>
         </div>
 
@@ -154,7 +154,7 @@ export default function Navbar() {
                   className="w-full"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Contact Us
+                  Contact Me
                 </Button>
               </div>
             </div>
