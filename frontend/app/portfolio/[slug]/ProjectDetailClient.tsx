@@ -142,55 +142,60 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
           variants={itemVariants}
           className="grid grid-cols-1 md:grid-cols-2 gap-0 w-full"
         >
-          <div className="relative w-full aspect-[4/3] bg-card-bg overflow-hidden flex flex-col justify-end p-8 border-t border-b border-border-brand/20 md:border-r group">
-            <div className="absolute inset-0 bg-border-brand/5 flex items-center justify-center font-mori overflow-hidden">
-              {frame1Url ? (
-                <Image
-                  src={frame1Url}
-                  alt={`${project.title} - Concept Frame 1`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover group-hover:scale-102 transition-transform duration-700"
-                />
-              ) : (
-                <span className="text-text-secondary/70 text-sm font-semibold select-none group-hover:scale-102 transition-transform duration-700">
-                  Project Preview 1
-                </span>
-              )}
+          {[
+            {
+              url: frame1Url,
+              alt: `${project.title} - Concept Frame 1`,
+              fallback: "Project Preview 1",
+              borderClass: "border-t border-b border-border-brand/20 md:border-r",
+            },
+            {
+              url: frame2Url,
+              alt: `${project.title} - Concept Frame 2`,
+              fallback: "Project Preview 2",
+              borderClass: "border-b border-border-brand/20 md:border-t",
+            },
+          ].map((frame, index) => (
+            <div
+              key={index}
+              className={`relative w-full aspect-[4/3] bg-card-bg overflow-hidden flex flex-col justify-end ${frame.borderClass} group`}
+            >
+              <div className="absolute inset-0 bg-border-brand/5 p-4 sm:p-6 lg:p-8 flex items-center justify-center font-mori overflow-hidden">
+                {frame.url ? (
+                  <div className="relative w-full h-full">
+                    <Image
+                      src={frame.url}
+                      alt={frame.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-contain group-hover:scale-102 transition-transform duration-700"
+                    />
+                  </div>
+                ) : (
+                  <span className="text-text-secondary/70 text-sm font-semibold select-none group-hover:scale-102 transition-transform duration-700">
+                    {frame.fallback}
+                  </span>
+                )}
+              </div>
             </div>
-          </div>
-          <div className="relative w-full aspect-[4/3] bg-card-bg overflow-hidden flex flex-col justify-end p-8 border-b border-border-brand/20 md:border-t group">
-            <div className="absolute inset-0 bg-border-brand/5 flex items-center justify-center font-mori overflow-hidden">
-              {frame2Url ? (
-                <Image
-                  src={frame2Url}
-                  alt={`${project.title} - Concept Frame 2`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover group-hover:scale-102 transition-transform duration-700"
-                />
-              ) : (
-                <span className="text-text-secondary/70 text-sm font-semibold select-none group-hover:scale-102 transition-transform duration-700">
-                  Project Preview 2
-                </span>
-              )}
-            </div>
-          </div>
+          ))}
         </motion.div>
 
         {/* Row 2: Premium Single Full Width Image (like Row 1 but 1 column) */}
         <motion.div variants={itemVariants} className="w-full">
           <div className="relative w-full aspect-[16/9] bg-card-bg overflow-hidden flex flex-col justify-end group">
-            <div className="absolute inset-0 bg-border-brand/5 flex items-center justify-center font-mori overflow-hidden">
+            <div className="absolute inset-0 bg-border-brand/5 p-4 sm:p-6 lg:p-8 flex items-center justify-center font-mori overflow-hidden">
               {showcaseUrl ? (
-                <Image
-                  src={showcaseUrl}
-                  alt={`${project.title} - Showcase`}
-                  fill
-                  sizes="100vw"
-                  className="object-cover group-hover:scale-102 transition-transform duration-700"
-                  priority
-                />
+                <div className="relative w-full h-full">
+                  <Image
+                    src={showcaseUrl}
+                    alt={`${project.title} - Showcase`}
+                    fill
+                    sizes="100vw"
+                    className="object-contain group-hover:scale-102 transition-transform duration-700"
+                    priority
+                  />
+                </div>
               ) : (
                 <span className="text-text-secondary/60 text-sm font-semibold select-none">
                   Project Showcase
